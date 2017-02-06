@@ -12,7 +12,7 @@ Basic workflow is simple:
  * define databases with schema, env.NewDatabase()
  * set expected cache size db.name.compaction.cache
  * open environment, env.Open()
- * do transaction processing using sp_document(), sp_set(), sp_get(), sp_delete(), sp_upsert(), sp_cursor(), sp_begin(), sp_commit(), sp_destroy()
+ * do transaction processing using db.Document(), db.Set(), db.Get(), db.Delete(), db.Upsert() (not implemented yet), db.Cursor(), env.BeginTx(), tx.Commit(), tx.Rollback(), env.Destroy(), db.Destroy()
  * on finish stop environment, env.Destroy()
 ```
 env, err := sophia.NewEnvironment()
@@ -24,7 +24,7 @@ schema.AddValue("value", sophia.FieldTypeString)
 
 db, err := env.NewDatabase("example_db", schema)
 
-env.Set("db.test.compaction.cache", 4*1024*1024*1024)
+env.Set("db.example_db.compaction.cache", 4*1024*1024*1024)
 env.Open()
 /* do transactions */
 env.Destroy()

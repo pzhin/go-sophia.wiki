@@ -3,6 +3,8 @@
 go-sophia hasn't external dependencies. All necessary code is included.
 
 The sophia sources are bundled with the go-sophia, so you should make only `go get github.com/pzhin/go-sophia` to install it.
+
+You can pass extra flags to compile C code via CGO_CFLAGS, CGO_CPPFLAGS, CGO_CXXFLAGS, CGO_FFLAGS and CGO_LDFLAGS environment variables. [See more](https://golang.org/cmd/cgo/)
 ##Common Workflow
 Basic workflow is simple:
 
@@ -26,6 +28,45 @@ db, err := env.NewDatabase("example_db", schema)
 
 env.Set("db.example_db.compaction.cache", 4*1024*1024*1024)
 env.Open()
-/* do transactions */
+/* do transactions*/
 env.Destroy()
+```
+##Examples
+###Define database
+```
+env, err := sophia.NewEnvironment()
+
+env.Set("sophia.path", "/tmp/sophia")
+
+schema := &sophia.Schema{}
+schema.AddKey("key", sophia.FieldTypeString)
+schema.AddValue("value", sophia.FieldTypeString)
+
+db, err := env.NewDatabase("test", schema)
+env.Open()
+defer env.Close()
+```
+###Set
+```
+doc := db.Document()
+doc.Set("key", "key")
+doc.Set("value", "Value")
+err := db.Set(doc)
+doc.Free()
+```
+###Get
+```
+doc := db.Document()
+doc.Set("key", "key")
+result, err := db.Get(doc)
+doc.Free()
+/* result usage */
+result.Destroy()
+```
+###Delete
+```
+doc := db.Document()
+doc.Set("key", "key")
+err := db.Delete(doc)
+doc.Free()
 ```

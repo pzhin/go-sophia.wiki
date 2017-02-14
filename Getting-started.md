@@ -2,7 +2,9 @@
 ## Install
 go-sophia hasn't external dependencies. All necessary code is included.
 
-The sophia sources are bundled with the go-sophia, so you should make only `go get github.com/pzhin/go-sophia` to install it.
+The sophia sources are bundled with the go-sophia, so you should make only one command to install it.
+
+`go get github.com/pzhin/go-sophia`
 
 You can pass extra flags to compile C code via CGO_CFLAGS, CGO_CPPFLAGS, CGO_CXXFLAGS, CGO_FFLAGS and CGO_LDFLAGS environment variables. [See more](https://golang.org/cmd/cgo/)
 ##Common Workflow

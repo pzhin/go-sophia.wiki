@@ -16,7 +16,7 @@ Basic workflow is simple:
  * define databases with schema, env.NewDatabase()
  * set expected cache size db.name.compaction.cache
  * open environment, env.Open()
- * do transaction processing using db.Document(), db.Set(), db.Get(), db.Delete(), db.Upsert() (not implemented yet), db.Cursor(), env.BeginTx(), tx.Commit(), tx.Rollback(), env.Destroy(), db.Destroy()
+ * do transaction processing using db.Document(), db.Set(), db.Get(), db.Delete(), db.Upsert(), db.Cursor(), env.BeginTx(), tx.Commit(), tx.Rollback(), env.Destroy(), db.Destroy()
  * on finish stop environment, env.Destroy()
 ```
 env, err := sophia.NewEnvironment()
